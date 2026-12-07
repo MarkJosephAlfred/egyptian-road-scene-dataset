@@ -1,10 +1,10 @@
-# Egyptian road-scene vehicle detection set: 131 images, 1047 boxes.
-# Labels use COCO class ids, and all 80 COCO names are listed so that a
-# COCO-pretrained model evaluates without remapping. Only these five classes
-# have instances: 1 bicycle, 2 car, 3 motorcycle, 5 bus, 7 truck.
-path: data
-train: images
-val: images
+# 971 images, 6365 boxes. Labels use COCO class ids and all 80 COCO names are listed,
+# so a COCO-pretrained model scores without remapping. Instances exist for:
+# 1 bicycle, 2 car, 3 motorcycle, 5 bus, 7 truck. Run tools/download_data.py first.
+path: .
+train: data/train.txt
+val: data/test.txt
+test: data/test.txt
 names:
   0: person
   1: bicycle

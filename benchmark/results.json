@@ -1,44 +1,41 @@
 {
  "yolov8n-640": {
-  "mAP50": 0.5373,
-  "mAP50_95": 0.3927,
-  "precision": 0.5677,
-  "recall": 0.5071,
-  "per_class_ap50": {
-   "bicycle": 0.3825,
-   "car": 0.7086,
-   "motorcycle": 0.5496,
-   "bus": 0.4593,
-   "truck": 0.5865
-  },
-  "seconds": 13.4
+  "mAP50": 0.5323,
+  "mAP50_95": 0.3865,
+  "P": 0.6556,
+  "R": 0.4907,
+  "pc": {
+   "bicycle": 0.5003,
+   "car": 0.7127,
+   "motorcycle": 0.5719,
+   "bus": 0.4091,
+   "truck": 0.4673
+  }
  },
  "yolov8n-416": {
-  "mAP50": 0.4033,
-  "mAP50_95": 0.2637,
-  "precision": 0.5055,
-  "recall": 0.3764,
-  "per_class_ap50": {
-   "bicycle": 0.2998,
-   "car": 0.5277,
-   "motorcycle": 0.4248,
-   "bus": 0.332,
-   "truck": 0.4323
-  },
-  "seconds": 5.5
+  "mAP50": 0.3867,
+  "mAP50_95": 0.261,
+  "P": 0.5839,
+  "R": 0.3768,
+  "pc": {
+   "bicycle": 0.3689,
+   "car": 0.5283,
+   "motorcycle": 0.4329,
+   "bus": 0.2752,
+   "truck": 0.3281
+  }
  },
  "yolov8m-640": {
-  "mAP50": 0.7929,
-  "mAP50_95": 0.6363,
-  "precision": 0.7632,
-  "recall": 0.6844,
-  "per_class_ap50": {
-   "bicycle": 0.7235,
-   "car": 0.8911,
-   "motorcycle": 0.8118,
-   "bus": 0.7197,
-   "truck": 0.8183
-  },
-  "seconds": 67.8
+  "mAP50": 0.7662,
+  "mAP50_95": 0.6483,
+  "P": 0.7774,
+  "R": 0.6977,
+  "pc": {
+   "bicycle": 0.729,
+   "car": 0.8985,
+   "motorcycle": 0.8122,
+   "bus": 0.6935,
+   "truck": 0.6977
+  }
  }
 }

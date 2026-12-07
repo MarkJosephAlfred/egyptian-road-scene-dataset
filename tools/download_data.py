@@ -5,7 +5,7 @@
 The images live in a GitHub Release, not in git, so a clone stays small. Every
 file's SHA-256 is checked before anything is unpacked.
 """
-import hashlib, json, os, sys, urllib.request, zipfile
+import hashlib, json, os, shutil, sys, urllib.request, zipfile
 
 RELEASE_FILE = "data/release.json"
 
@@ -31,9 +31,13 @@ def main():
         os.remove(name)
         sys.exit(f"checksum mismatch: expected {expect}, got {got}")
     print("checksum ok")
+    os.makedirs("data/images", exist_ok=True)
     with zipfile.ZipFile(name) as z:
-        z.extractall("data/images")
-    print(f"extracted {len(os.listdir('data/images'))} files into data/images")
+        members = [m for m in z.namelist() if m.startswith("images/") and m.endswith(".jpg")]
+        for m in members:
+            with z.open(m) as src, open(os.path.join("data/images", os.path.basename(m)), "wb") as dst:
+                shutil.copyfileobj(src, dst)
+    print(f"extracted {len(members)} files into data/images")
     if meta.get("per_file_sha256"):
         bad = [f for f, s in meta["per_file_sha256"].items()
                if not os.path.exists(f"data/images/{f}") or sha256(f"data/images/{f}") != s]

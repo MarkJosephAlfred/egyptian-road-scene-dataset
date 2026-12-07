@@ -101,8 +101,33 @@ the 65 Upper Egypt images, and it measures **how much agreement with the YOLOv8x
 drops on an unseen region**. It would not measure accuracy against human ground truth, and it
 would not measure how well a model does on a real Egyptian road. The label caveat is the reason.
 
-Status: that fine-tune has not been run yet. When it is, the numbers go here and in
-`benchmark/RESULTS.md`, not in a separate document.
+### What happened when it was run
+
+yolov8n from COCO weights, fine-tuned on the 374 training-region images for 6 epochs at 448 px
+(batch 4, seed 0, CPU), then scored on the 65 held-out Upper Egypt images with the same
+evaluator as everything else:
+
+| model | input | mAP@50 | mAP@50-95 | precision | recall |
+|---|---|---|---|---|---|
+| yolov8n, zero-shot | 448 | 0.395 | 0.278 | 0.668 | 0.405 |
+| yolov8n, fine-tuned on the other three regions | 448 | 0.397 | 0.252 | 0.655 | 0.405 |
+
+Agreement with the YOLOv8x reference on the unseen region did not move: +0.002 mAP@50, and
+mAP@50-95 fell by 0.026, so the boxes got slightly less tight while the detection count stayed
+about the same. Validation mAP@50 per epoch on the held-out region was 0.347, 0.361, 0.389,
+0.379, 0.346, 0.344, so it peaked at epoch 3 and drifted down.
+
+Read that as: this schedule, on these labels, changed nothing measurable on an unseen region.
+It is not evidence that fine-tuning on Egyptian data does not help. The labels come from
+YOLOv8x, the pretrained model already agrees closely with that labeler, and 374 images for 6
+epochs is a small budget, so there was little headroom to demonstrate anything. Against
+hand-drawn boxes the same experiment could go either way, which is exactly why the label caveat
+sits above this table.
+
+For completeness, zero-shot at 640 on the same 65 images scored 0.507 mAP@50, but that is a
+different input resolution from the fine-tune and is not a like-for-like comparison.
+
+Raw numbers and the per-epoch curve: `benchmark/finetune.json`.
 
 ## What would make this a real benchmark
 

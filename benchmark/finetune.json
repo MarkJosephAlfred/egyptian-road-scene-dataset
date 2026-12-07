@@ -1,0 +1,70 @@
+{
+ "question": "Does fine-tuning on three regions change agreement with the YOLOv8x reference on a fourth, unseen region?",
+ "held_out_region": "Upper Egypt (Luxor, Aswan), 65 images",
+ "train_images": 374,
+ "model": "yolov8n, initialised from COCO weights",
+ "training": {
+  "epochs": 6,
+  "imgsz": 448,
+  "batch": 4,
+  "device": "cpu",
+  "seed": 0,
+  "dataset": "machine labels from YOLOv8x conf 0.15"
+ },
+ "zero_shot_448": {
+  "mAP50": 0.3948,
+  "mAP50_95": 0.2783,
+  "precision": 0.668,
+  "recall": 0.405
+ },
+ "fine_tuned_448": {
+  "mAP50": 0.3972,
+  "mAP50_95": 0.2522,
+  "precision": 0.655,
+  "recall": 0.405
+ },
+ "delta": {
+  "mAP50": 0.0024,
+  "mAP50_95": -0.0261
+ },
+ "zero_shot_640": {
+  "mAP50": 0.507,
+  "mAP50_95": 0.3536,
+  "precision": 0.6074,
+  "recall": 0.5334,
+  "note": "different input resolution from the fine-tune, so not a like-for-like comparison"
+ },
+ "per_epoch_val_on_held_out": [
+  {
+   "epoch": 1,
+   "mAP50": 0.3465,
+   "mAP50_95": 0.214
+  },
+  {
+   "epoch": 2,
+   "mAP50": 0.3611,
+   "mAP50_95": 0.2155
+  },
+  {
+   "epoch": 3,
+   "mAP50": 0.3894,
+   "mAP50_95": 0.2286
+  },
+  {
+   "epoch": 4,
+   "mAP50": 0.3788,
+   "mAP50_95": 0.2215
+  },
+  {
+   "epoch": 5,
+   "mAP50": 0.3455,
+   "mAP50_95": 0.2132
+  },
+  {
+   "epoch": 6,
+   "mAP50": 0.3443,
+   "mAP50_95": 0.2081
+  }
+ ],
+ "reading": "A 6-epoch fine-tune on 374 images left mAP50 on the held-out region unchanged within noise (+0.002) and lowered mAP50-95 by 0.026, so boxes got less tight while detection count stayed about the same. This measures agreement with a YOLOv8x label set, not accuracy against human annotation, and the pretrained model already agrees closely with that labeler, which leaves little headroom for a short fine-tune to show. It is not evidence that fine-tuning on Egyptian data does not help; it is evidence that this schedule, on these labels, did not."
+}

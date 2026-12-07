@@ -35,21 +35,21 @@ single-scale, letterboxed, no test-time augmentation, CPU only.
 
 | model | input | mAP@50 | mAP@50-95 | precision | recall |
 |---|---|---|---|---|---|
-| yolov8n | 640 | 0.542 | 0.395 | 0.592 | 0.494 |
-| yolov8n | 416 | 0.391 | 0.257 | 0.474 | 0.377 |
-| yolov8m | 640 | 0.804 | 0.645 | 0.781 | 0.682 |
+| yolov8n | 640 | 0.537 | 0.393 | 0.568 | 0.507 |
+| yolov8n | 416 | 0.403 | 0.264 | 0.505 | 0.376 |
+| yolov8m | 640 | 0.793 | 0.636 | 0.763 | 0.684 |
 
 Per-class AP@50:
 
 | class | yolov8n 640 | yolov8n 416 | yolov8m 640 |
 |---|---|---|---|
-| car | 0.708 | 0.526 | 0.894 |
-| truck | 0.597 | 0.427 | 0.833 |
-| bus | 0.469 | 0.298 | 0.742 |
-| motorcycle | 0.557 | 0.404 | 0.831 |
-| bicycle | 0.381 | 0.302 | 0.722 |
+| car | 0.709 | 0.528 | 0.891 |
+| truck | 0.587 | 0.432 | 0.818 |
+| bus | 0.459 | 0.332 | 0.720 |
+| motorcycle | 0.550 | 0.425 | 0.812 |
+| bicycle | 0.383 | 0.300 | 0.724 |
 
-Raw output in `benchmark/results.json`. Reproduce with `python tools/run_benchmark.py`.
+Measured on the shipped 1024 px images. Raw output in `benchmark/results.json`. Reproduce with `python tools/run_benchmark.py`.
 
 ## What these numbers support, and what they do not
 

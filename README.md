@@ -11,7 +11,8 @@ what is here is a licensed, attributed, reproducible image collection with an ho
 provenance, not a hand-annotated benchmark.
 
 It exists because a road-safety project I maintain was measured on Australian footage and I
-had no Egyptian road data to test it against.
+had no Egyptian road data to test it against. That project has now been measured on this set:
+see the cross-reference below.
 
 ## What is in it
 
@@ -87,6 +88,28 @@ those numbers would move, and probably down.
 `conf=0.15`, kept as they came out. No box in this release was checked or corrected by a human.
 YOLOv8x would therefore score highest on this set, and the closer a model sits to YOLOv8x the
 better it looks.
+
+## What this set is being used for
+
+[road-risk-monitor](https://github.com/MarkJosephAlfred/road-risk-monitor) is a dashcam
+near-miss detector whose README used to say it had never seen an Egyptian road. It now runs
+its own detector (YOLOv8n exported to ONNX, its own pre- and post-processing) over all 971
+images here and scores the output with `tools/evaluate.py` from this repository, unmodified:
+**mAP@50 0.529, mAP@50-95 0.383** at 640 px against these labels.
+
+Two things that measurement says about this dataset. First, it cross-validates the benchmark
+above: that repository's ONNX path scores 0.529 where this repository's own `tools/predict.py`
+and `tools/evaluate.py` path scores 0.532 on the same images with the same protocol, so two
+independent implementations of the same weights agree to 0.003 mAP and neither number is an
+artefact of one code path. Second, it shows
+what these labels are good for: the downstream project's useful finding is where its misses
+fall, with recall by reference box height running from 0.226 under 24 px to 0.765 above 192 px,
+and that is a statement about agreement with these boxes, not about Egyptian roads.
+
+The same caveat therefore travels: both numbers are agreement with YOLOv8x output, not accuracy
+against a person. What would make the cross-reference an accuracy comparison is hand-corrected
+boxes, which is the change `docs/annotation-protocol.md` exists for. The full write-up is in
+that repository's `docs/results-egyptian.md`.
 
 ## The region split, and what a held-out number means
 
